@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusJobs - Modern Job & Vacancy Portal</title>
+    <meta name="description" content="Discover tech vacancies across top specializations and locations with real-time application tracking.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <div class="logo-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <span class="brand-name">Nexus<span class="highlight">Jobs</span></span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#vacancies-section" class="nav-item active"><i class="fa-solid fa-compass"></i> Explore Jobs</a>
+                <a href="#" id="open-my-apps-btn" class="nav-item"><i class="fa-solid fa-paper-plane"></i> My Applications <span class="badge" id="apps-count-badge">0</span></a>
+                <a href="#" id="open-saved-jobs-btn" class="nav-item"><i class="fa-solid fa-bookmark"></i> Saved <span class="badge" id="saved-count-badge">0</span></a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="post-job-nav-btn">
+                    <i class="fa-solid fa-plus-circle"></i> Post a Vacancy
+                </button>
+                <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fa-solid fa-fire"></i> Over <span id="total-vacancies-stat">0</span> Open Vacancies Now</div>
+                <h1 class="hero-title">Find Your Next Career Move Across <span class="text-gradient">Top Specializations</span></h1>
+                <p class="hero-subtitle">Browse verified job openings with real-time vacancy availability, location filters, and comprehensive job descriptions.</p>
+                
+                <!-- Main Search Bar -->
+                <div class="search-box">
+                    <div class="search-field flex-2">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-keyword" placeholder="Job title, keywords, or skills..." autocomplete="off">
+                    </div>
+                    <div class="search-divider"></div>
+                    <div class="search-field flex-1">
+                        <i class="fa-solid fa-location-dot search-icon"></i>
+                        <select id="search-location-select">
+                            <option value="all">All Locations</option>
+                            <option value="Remote">Remote Only</option>
+                            <option value="San Francisco, CA">San Francisco, CA</option>
+                            <option value="New York, NY">New York, NY</option>
+                            <option value="London, UK">London, UK</option>
+                            <option value="Tokyo, Japan">Tokyo, Japan</option>
+                            <option value="Berlin, Germany">Berlin, Germany</option>
+                            <option value="Austin, TX">Austin, TX</option>
+                        </select>
+                    </div>
+                    <div class="search-divider"></div>
+                    <div class="search-field flex-1">
+                        <i class="fa-solid fa-layer-group search-icon"></i>
+                        <select id="search-specialization-select">
+                            <option value="all">All Specializations</option>
+                            <option value="AI & Machine Learning">AI & Machine Learning</option>
+                            <option value="Frontend Engineering">Frontend Engineering</option>
+                            <option value="Cloud & DevOps">Cloud & DevOps</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Product Design">Product Design</option>
+                            <option value="Cybersecurity">Cybersecurity</option>
+                            <option value="Mobile Development">Mobile Development</option>
+                            <option value="Fintech & Finance">Fintech & Finance</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary btn-search" id="btn-search-trigger">
+                        <i class="fa-solid fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="stat-active-vacancies">42</div>
+                        <div class="stat-label">Active Vacancies</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-globe"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="stat-locations-count">12</div>
+                        <div class="stat-label">Global Locations</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="stat-specializations-count">8</div>
+                        <div class="stat-label">Specializations</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="stat-avg-salary">$145k</div>
+                        <div class="stat-label">Avg. Annual Base</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="main-layout" id="vacancies-section">
+        <!-- Specializations Pills Bar -->
+        <section class="specializations-bar">
+            <h3 class="section-subtitle"><i class="fa-solid fa-sliders"></i> Filter by Specialization:</h3>
+            <div class="pills-scroll" id="specialization-pills">
+                <button class="pill active" data-spec="all">All Specializations</button>
+                <button class="pill" data-spec="AI & Machine Learning"><i class="fa-solid fa-brain"></i> AI & ML</button>
+                <button class="pill" data-spec="Frontend Engineering"><i class="fa-solid fa-code"></i> Frontend</button>
+                <button class="pill" data-spec="Cloud & DevOps"><i class="fa-solid fa-cloud"></i> Cloud & DevOps</button>
+                <button class="pill" data-spec="Data Science"><i class="fa-solid fa-chart-pie"></i> Data Science</button>
+                <button class="pill" data-spec="Product Design"><i class="fa-solid fa-palette"></i> UX / UI Design</button>
+                <button class="pill" data-spec="Cybersecurity"><i class="fa-solid fa-shield-halved"></i> Cybersecurity</button>
+                <button class="pill" data-spec="Mobile Development"><i class="fa-solid fa-mobile-screen"></i> Mobile</button>
+                <button class="pill" data-spec="Fintech & Finance"><i class="fa-solid fa-vault"></i> Fintech</button>
+            </div>
+        </section>
+
+        <div class="content-grid">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar-filters">
+                <div class="filter-card">
+                    <div class="filter-header">
+                        <h4><i class="fa-solid fa-filter"></i> Refine Results</h4>
+                        <button id="reset-filters-btn" class="text-link-btn">Reset All</button>
+                    </div>
+
+                    <!-- Work Mode Filter -->
+                    <div class="filter-group">
+                        <label class="filter-title">Work Mode</label>
+                        <div class="checkbox-list">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="workMode" value="Remote" checked>
+                                <span class="checkmark"></span>
+                                <span><i class="fa-solid fa-house-laptop"></i> Remote</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="workMode" value="Hybrid" checked>
+                                <span class="checkmark"></span>
+                                <span><i class="fa-solid fa-building-user"></i> Hybrid</span>
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="workMode" value="On-Site" checked>
+                                <span class="checkmark"></span>
+                                <span><i class="fa-solid fa-city"></i> On-Site</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Job Type Filter -->
+                    <div class="filter-group">
+                        <label class="filter-title">Employment Type</label>
+                        <div class="checkbox-list">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="jobType" value="Full-Time" checked>
+                                <span class="checkmark"></span> Full-Time
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="jobType" value="Part-Time" checked>
+                                <span class="checkmark"></span> Part-Time
+                            </label>
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="jobType" value="Contract" checked>
+                                <span class="checkmark"></span> Contract
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Vacancies Urgency Filter -->
+                    <div class="filter-group">
+                        <label class="filter-title">Vacancy Availability</label>
+                        <select id="urgency-filter" class="form-select">
+                            <option value="all">Any Vacancy Count</option>
+                            <option value="urgent">🔥 Urgent (1-2 Vacancies left)</option>
+                            <option value="multiple">⚡ Multiple Openings (3+ Vacancies)</option>
+                        </select>
+                    </div>
+
+                    <!-- Minimum Salary Range -->
+                    <div class="filter-group">
+                        <div class="filter-title-row">
+                            <label class="filter-title">Min Salary ($ USD)</label>
+                            <span id="salary-range-val" class="filter-val">$60,000</span>
+                        </div>
+                        <input type="range" id="salary-range" min="60000" max="250000" step="10000" value="60000" class="range-slider">
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Vacancies Listings View -->
+            <section class="listings-container">
+                <div class="listings-header">
+                    <div class="results-info">
+                        <h2 class="listings-title">Job Openings & Vacancies</h2>
+                        <p class="results-count" id="results-count-text">Showing 0 matching vacancies</p>
+                    </div>
+
+                    <div class="sort-controls">
+                        <label for="sort-select"><i class="fa-solid fa-arrow-down-short-wide"></i> Sort by:</label>
+                        <select id="sort-select" class="form-select-sm">
+                            <option value="newest">Newest First</option>
+                            <option value="vacancies-desc">Highest Open Vacancies</option>
+                            <option value="salary-desc">Highest Salary</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Cards Container -->
+                <div class="jobs-grid" id="jobs-grid-container">
+                    <!-- Dynamic Job Cards Injected Here -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state hidden" id="empty-state">
+                    <div class="empty-icon"><i class="fa-solid fa-folder-open"></i></div>
+                    <h3>No Vacancies Found</h3>
+                    <p>Try relaxing your filters, changing your specialization, or searching for broader terms.</p>
+                    <button class="btn btn-outline" id="clear-search-btn"><i class="fa-solid fa-rotate"></i> Clear Filters</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal: Job Details & Vacancy Breakdown -->
+    <div class="modal-overlay hidden" id="job-detail-modal">
+        <div class="modal-card modal-lg">
+            <button class="modal-close-btn" id="close-detail-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="detail-modal-body">
+                <!-- Dynamically Populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Candidate Application Form -->
+    <div class="modal-overlay hidden" id="application-modal">
+        <div class="modal-card">
+            <button class="modal-close-btn" id="close-app-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-paper-plane"></i> Apply for Vacancy</h3>
+                <p id="app-job-target-title" class="sub-text">Job Title - Company</p>
+            </div>
+            <form id="application-form" class="modal-form">
+                <input type="hidden" id="app-job-id">
+                <div class="form-group">
+                    <label for="applicant-name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="applicant-name" class="form-input" placeholder="e.g. Sarah Jenkins" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicant-email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="applicant-email" class="form-input" placeholder="e.g. sarah.j@example.com" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="applicant-phone">Phone Number</label>
+                        <input type="tel" id="applicant-phone" class="form-input" placeholder="+1 (555) 019-2834">
+                    </div>
+                    <div class="form-group">
+                        <label for="applicant-exp">Years of Experience</label>
+                        <select id="applicant-exp" class="form-select">
+                            <option value="1-2 years">1-2 years</option>
+                            <option value="3-5 years" selected>3-5 years</option>
+                            <option value="5-8 years">5-8 years</option>
+                            <option value="8+ years">8+ years</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="applicant-resume">Resume / CV (PDF or DOCX)</label>
+                    <div class="file-drop-area">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span id="file-chosen-text">Click to upload or drop resume here</span>
+                        <input type="file" id="applicant-resume" accept=".pdf,.doc,.docx">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="applicant-cover">Cover Note / Key Highlights</label>
+                    <textarea id="applicant-cover" rows="3" class="form-textarea" placeholder="Briefly introduce yourself and why you're a great fit for this specialization..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-app-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Recruiter - Post a New Vacancy -->
+    <div class="modal-overlay hidden" id="post-job-modal">
+        <div class="modal-card modal-lg">
+            <button class="modal-close-btn" id="close-post-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-circle-plus"></i> Post a New Job Vacancy</h3>
+                <p class="sub-text">Create a listing with details on specializations, location, and open vacancies.</p>
+            </div>
+            <form id="post-job-form" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="post-title">Job Title <span class="required">*</span></label>
+                        <input type="text" id="post-title" class="form-input" placeholder="e.g. Senior AI Research Engineer" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-company">Company Name <span class="required">*</span></label>
+                        <input type="text" id="post-company" class="form-input" placeholder="e.g. NeuralScale Systems" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="post-specialization">Specialization Category <span class="required">*</span></label>
+                        <select id="post-specialization" class="form-select" required>
+                            <option value="AI & Machine Learning">AI & Machine Learning</option>
+                            <option value="Frontend Engineering">Frontend Engineering</option>
+                            <option value="Cloud & DevOps">Cloud & DevOps</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Product Design">Product Design</option>
+                            <option value="Cybersecurity">Cybersecurity</option>
+                            <option value="Mobile Development">Mobile Development</option>
+                            <option value="Fintech & Finance">Fintech & Finance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-location">Location <span class="required">*</span></label>
+                        <input type="text" id="post-location" class="form-input" placeholder="e.g. San Francisco, CA or Remote" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="post-vacancies">Number of Vacancies <span class="required">*</span></label>
+                        <input type="number" id="post-vacancies" class="form-input" min="1" max="50" value="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-workmode">Work Mode <span class="required">*</span></label>
+                        <select id="post-workmode" class="form-select" required>
+                            <option value="Remote">Remote</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="On-Site">On-Site</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-jobtype">Employment Type</label>
+                        <select id="post-jobtype" class="form-select">
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Part-Time">Part-Time</option>
+                            <option value="Contract">Contract</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="post-salary-min">Salary Min ($ USD/yr)</label>
+                        <input type="number" id="post-salary-min" class="form-input" placeholder="110000" value="120000">
+                    </div>
+                    <div class="form-group">
+                        <label for="post-salary-max">Salary Max ($ USD/yr)</label>
+                        <input type="number" id="post-salary-max" class="form-input" placeholder="180000" value="170000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="post-tags">Key Tags / Skills (Comma separated)</label>
+                    <input type="text" id="post-tags" class="form-input" placeholder="Python, PyTorch, LLMs, Distributed Systems">
+                </div>
+
+                <div class="form-group">
+                    <label for="post-description">Comprehensive Job Description <span class="required">*</span></label>
+                    <textarea id="post-description" rows="5" class="form-textarea" placeholder="Detail the role responsibilities, team goals, required qualifications, and perks..." required></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-post-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check-circle"></i> Publish Vacancy</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Drawer / Modal: Candidate Applications View -->
+    <div class="modal-overlay hidden" id="my-apps-modal">
+        <div class="modal-card modal-lg">
+            <button class="modal-close-btn" id="close-my-apps-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-paper-plane"></i> My Submitted Applications</h3>
+                <p class="sub-text">Track your live status across applied vacancies.</p>
+            </div>
+            <div class="modal-body" id="my-apps-container">
+                <!-- Applications populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-icon"><i class="fa-solid fa-briefcase"></i></div>
+                <span class="brand-name">Nexus<span class="highlight">Jobs</span></span>
+                <p>The ultimate portal for matching high-impact specializations with open global vacancies.</p>
+            </div>
+            <div class="footer-copy">
+                &copy; 2026 NexusJobs Portal. All rights reserved. Built with precision for Vacancies, Locations & Specializations.
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
